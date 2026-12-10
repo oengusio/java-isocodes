@@ -1,0 +1,27 @@
+{
+    "3166-1": [
+        {
+            "name": "Ukraine",
+            "alpha_2": "UA",
+            "alpha_3": "UKR",
+            "numeric": "804",
+            "flag": "🇺🇦"
+        },
+        {
+            "name": "Australia",
+            "alpha_2": "AU",
+            "alpha_3": "AUS",
+            "numeric": "036",
+            "flag": "🇦🇺"
+        },
+        {
+            "name": "Netherlands",
+            "alpha_2": "NL",
+            "alpha_3": "NLD",
+            "numeric": "528",
+            "flag": "🇳🇱",
+            "official_name": "Netherlands (the)",
+            "common_name": "Holland"
+        }
+    ]
+}

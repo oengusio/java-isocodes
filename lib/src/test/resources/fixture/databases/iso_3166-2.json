@@ -1,0 +1,25 @@
+{
+    "3166-2": [
+        {
+            "name": "Avtonomna Respublika Krym",
+            "code": "UA-43",
+            "type": "Republic"
+        },
+        {
+            "name": "Sevastopol",
+            "code": "UA-40",
+            "type": "City"
+        },
+        {
+            "name": "Noord-Holland",
+            "code": "NL-NH",
+            "type": "Province"
+        },
+        {
+            "name": "Aruba",
+            "code": "NL-AW",
+            "type": "Country",
+            "parent": "NL"
+        }
+    ]
+}

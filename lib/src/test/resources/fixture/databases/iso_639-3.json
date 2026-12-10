@@ -1,0 +1,32 @@
+{
+    "639-3": [
+        {
+            "name": "Ukrainian",
+            "alpha_3": "ukr",
+            "alpha_2": "uk",
+            "scope": "I",
+            "type": "L"
+        },
+        {
+            "name": "Dutch",
+            "alpha_3": "nld",
+            "alpha_2": "nl",
+            "scope": "I",
+            "type": "L"
+        },
+        {
+            "name": "Ndebele, North",
+            "alpha_3": "nde",
+            "alpha_2": "nd",
+            "scope": "I",
+            "type": "L",
+            "inverted_name": "North Ndebele"
+        },
+        {
+            "name": "No linguistic content",
+            "alpha_3": "zxx",
+            "scope": "S",
+            "type": "S"
+        }
+    ]
+}

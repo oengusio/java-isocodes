@@ -1,0 +1,12 @@
+[
+    {
+        "name": "Avtonomna Respublika Krym",
+        "code": "UA-43",
+        "type": "Republic"
+    },
+    {
+        "name": "Sevastopol",
+        "code": "UA-40",
+        "type": "City"
+    }
+]

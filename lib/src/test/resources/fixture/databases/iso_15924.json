@@ -1,0 +1,14 @@
+{
+    "15924": [
+        {
+            "name": "Latin",
+            "alpha_4": "Latn",
+            "numeric": "215"
+        },
+        {
+            "name": "Cyrillic",
+            "alpha_4": "Cyrl",
+            "numeric": "220"
+        }
+    ]
+}

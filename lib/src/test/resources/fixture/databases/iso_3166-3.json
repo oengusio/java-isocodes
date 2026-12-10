@@ -1,0 +1,19 @@
+{
+    "3166-3": [
+        {
+            "name": "Zaire",
+            "alpha_4": "ZRCD",
+            "alpha_3": "ZAR",
+            "alpha_2": "ZA",
+            "withdrawal_date": "1997-07-14",
+            "numeric": "180"
+        },
+        {
+            "name": "British Antarctic Territory",
+            "alpha_4": "BQAQ",
+            "alpha_3": "ATB",
+            "alpha_2": "BQ",
+            "withdrawal_date": "1979"
+        }
+    ]
+}

@@ -1,0 +1,19 @@
+{
+    "4217": [
+        {
+            "name": "Czech Koruna",
+            "alpha_3": "CZK",
+            "numeric": "203"
+        },
+        {
+            "name": "Armenian Dram",
+            "alpha_3": "AMD",
+            "numeric": "051"
+        },
+        {
+            "name": "Euro",
+            "alpha_3": "EUR",
+            "numeric": "978"
+        }
+    ]
+}

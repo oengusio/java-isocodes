@@ -1,0 +1,12 @@
+[
+    {
+        "name": "Noord-Holland",
+        "code": "NL-NH",
+        "type": "Province"
+    },
+    {
+        "name": "Aruba",
+        "code": "NL-AW",
+        "type": "Country"
+    }
+]
