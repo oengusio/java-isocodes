@@ -42,6 +42,7 @@ mavenPublishing {
     pom {
         name.set("java-isocodes")
         description.set("Providing country (ISO 3166-1), subdivision (ISO 3166-2), language (ISO 639-3), currency (ISO 4217) and scripts (ISO 15924)")
+        inceptionYear.set("2026")
         url.set("https://github.com/oengusio/java-isocodes")
 
         developers {
