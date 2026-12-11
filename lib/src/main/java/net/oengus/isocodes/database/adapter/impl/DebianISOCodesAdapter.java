@@ -4,14 +4,18 @@ import net.oengus.isocodes.database.adapter.IDatabaseAdapter;
 
 import java.nio.file.Path;
 
-public class PhpIsocodesAdapter implements IDatabaseAdapter {
+public class DebianISOCodesAdapter implements IDatabaseAdapter {
 
-    private static final String DATABASE_PATH = "databases";
-    private static final String MESSAGES_PATH = "messages";
+    private static final String DATABASE_PATH = "json";
+    private static final String MESSAGES_PATH = "locale";
 
     private final Path baseDirectory;
 
-    public PhpIsocodesAdapter(Path baseDirectory) {
+    public DebianISOCodesAdapter() {
+        this(Path.of("/usr/share/iso-codes"));
+    }
+
+    public DebianISOCodesAdapter(Path baseDirectory) {
         this.baseDirectory = baseDirectory;
     }
 
@@ -22,11 +26,11 @@ public class PhpIsocodesAdapter implements IDatabaseAdapter {
 
     @Override
     public Path getPartitionFile(String isoNumber, String fileName) {
-        return baseDirectory.resolve(DATABASE_PATH).resolve("iso_" + isoNumber).resolve(fileName + ".json");
+        throw new UnsupportedOperationException("Not supported with this adapter");
     }
 
     @Override
     public Path getMessagesDirectory() {
-        return baseDirectory.resolve(MESSAGES_PATH);
+        return baseDirectory.getParent().resolve(MESSAGES_PATH);
     }
 }

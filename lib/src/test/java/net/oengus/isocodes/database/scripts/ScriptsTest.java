@@ -1,6 +1,6 @@
 package net.oengus.isocodes.database.scripts;
 
-import net.oengus.isocodes.database.adapter.impl.PhpIsocodesAdapter;
+import net.oengus.isocodes.database.adapter.impl.PhpISOCodesAdapter;
 import net.oengus.isocodes.translation.driver.impl.DummyTranslationDriver;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -18,7 +18,7 @@ class ScriptsTest {
 
     @BeforeEach
     void setUp() {
-        scripts = new Scripts(new PhpIsocodesAdapter(BASE_DIRECTORY), new DummyTranslationDriver());
+        scripts = new Scripts(new PhpISOCodesAdapter(BASE_DIRECTORY), new DummyTranslationDriver());
     }
 
     @Test

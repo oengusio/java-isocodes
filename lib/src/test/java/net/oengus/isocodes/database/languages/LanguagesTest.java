@@ -1,6 +1,6 @@
 package net.oengus.isocodes.database.languages;
 
-import net.oengus.isocodes.database.adapter.impl.PhpIsocodesAdapter;
+import net.oengus.isocodes.database.adapter.impl.PhpISOCodesAdapter;
 import net.oengus.isocodes.database.languages.impl.Languages;
 import net.oengus.isocodes.database.languages.impl.LanguagesPartitioned;
 import net.oengus.isocodes.translation.driver.impl.DummyTranslationDriver;
@@ -20,8 +20,8 @@ class LanguagesTest {
         DummyTranslationDriver driver = new DummyTranslationDriver();
 
         return List.of(
-            new Languages(new PhpIsocodesAdapter(BASE_DIRECTORY), driver),
-            new LanguagesPartitioned(new PhpIsocodesAdapter(BASE_DIRECTORY), driver)
+            new Languages(new PhpISOCodesAdapter(BASE_DIRECTORY), driver),
+            new LanguagesPartitioned(new PhpISOCodesAdapter(BASE_DIRECTORY), driver)
         );
     }
 
@@ -76,7 +76,7 @@ class LanguagesTest {
 
     @Test
     void iterationOverFullDatabase() {
-        Languages languages = new Languages(new PhpIsocodesAdapter(BASE_DIRECTORY), new DummyTranslationDriver());
+        Languages languages = new Languages(new PhpISOCodesAdapter(BASE_DIRECTORY), new DummyTranslationDriver());
 
         int count = 0;
 

@@ -1,6 +1,6 @@
 package net.oengus.isocodes.database.currencies;
 
-import net.oengus.isocodes.database.adapter.impl.PhpIsocodesAdapter;
+import net.oengus.isocodes.database.adapter.impl.PhpISOCodesAdapter;
 import net.oengus.isocodes.translation.driver.impl.DummyTranslationDriver;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -18,7 +18,7 @@ class CurrenciesTest {
 
     @BeforeEach
     void setUp() {
-        currencies = new Currencies(new PhpIsocodesAdapter(BASE_DIRECTORY), new DummyTranslationDriver());
+        currencies = new Currencies(new PhpISOCodesAdapter(BASE_DIRECTORY), new DummyTranslationDriver());
     }
 
     @Test

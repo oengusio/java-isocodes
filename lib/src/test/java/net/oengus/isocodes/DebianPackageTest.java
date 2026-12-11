@@ -1,6 +1,6 @@
 package net.oengus.isocodes;
 
-import net.oengus.isocodes.database.adapter.impl.DebianIsoCodesAdapter;
+import net.oengus.isocodes.database.adapter.impl.DebianISOCodesAdapter;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIf;
@@ -25,7 +25,7 @@ class DebianPackageTest {
 
     @BeforeAll
     static void setUp() {
-        factory = new IsoCodesFactory(new DebianIsoCodesAdapter());
+        factory = new IsoCodesFactory(new DebianISOCodesAdapter());
     }
 
     @Test

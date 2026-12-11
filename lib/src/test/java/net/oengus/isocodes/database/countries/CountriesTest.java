@@ -1,6 +1,6 @@
 package net.oengus.isocodes.database.countries;
 
-import net.oengus.isocodes.database.adapter.impl.PhpIsocodesAdapter;
+import net.oengus.isocodes.database.adapter.impl.PhpISOCodesAdapter;
 import net.oengus.isocodes.translation.driver.impl.DummyTranslationDriver;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -18,7 +18,7 @@ class CountriesTest {
 
     @BeforeEach
     void setUp() {
-        countries = new Countries(new PhpIsocodesAdapter(BASE_DIRECTORY), new DummyTranslationDriver());
+        countries = new Countries(new PhpISOCodesAdapter(BASE_DIRECTORY), new DummyTranslationDriver());
     }
 
     @Test
@@ -53,7 +53,7 @@ class CountriesTest {
         Country country = countries.getByAlpha2("NL");
 
         assertEquals("Netherlands (the)", country.getOfficialName());
-        assertEquals("Holland", country.getCommonName());
+        assertEquals("Holland", country.getCommonName()); // as a dutchie who does not live in said province, this is frustrating.
     }
 
     @Test

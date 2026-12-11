@@ -1,7 +1,7 @@
 package net.oengus.isocodes;
 
 import net.oengus.isocodes.database.adapter.IDatabaseAdapter;
-import net.oengus.isocodes.database.adapter.impl.PhpIsocodesAdapter;
+import net.oengus.isocodes.database.adapter.impl.PhpISOCodesAdapter;
 import net.oengus.isocodes.database.countries.Countries;
 import net.oengus.isocodes.database.currencies.Currencies;
 import net.oengus.isocodes.database.historiccountries.HistoricCountries;
@@ -23,11 +23,11 @@ public class IsoCodesFactory {
     private final ITranslationDriver translationDriver;
 
     public IsoCodesFactory(Path baseDirectory) {
-        this(new PhpIsocodesAdapter(baseDirectory), new DummyTranslationDriver());
+        this(new PhpISOCodesAdapter(baseDirectory), new DummyTranslationDriver());
     }
 
     public IsoCodesFactory(Path baseDirectory, ITranslationDriver translationDriver) {
-        this(new PhpIsocodesAdapter(baseDirectory), translationDriver);
+        this(new PhpISOCodesAdapter(baseDirectory), translationDriver);
     }
 
     public IsoCodesFactory(IDatabaseAdapter adapter) {
