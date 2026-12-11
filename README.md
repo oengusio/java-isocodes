@@ -46,6 +46,8 @@ Alternatively, the `DebianISOCodesAdapter` is available so you can just `apt ins
 
 TODO: docs
 
+See it in use at the Oengus backend: https://github.com/oengusio/oengusio/blob/master/src/main/java/app/oengus/adapter/rest/dto/validation/country/CountryCodeConstraintValidator.java
+
 ## Translation drivers
 
 Not currently supported (project is open source, just make a PR)
