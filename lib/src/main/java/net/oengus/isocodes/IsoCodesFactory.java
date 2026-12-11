@@ -39,6 +39,11 @@ public class IsoCodesFactory {
         this.translationDriver = translationDriver;
     }
 
+    /**
+     * ISO 3166-1
+     *
+     * @return Interface for ISO 3166-1 countries
+     */
     public Countries getCountries() {
         return new Countries(adapter, translationDriver);
     }
@@ -47,6 +52,12 @@ public class IsoCodesFactory {
         return getSubdivisions(Optimisation.MEMORY);
     }
 
+    /**
+     * ISO 3166-2
+     *
+     * @param optimisation What optimization strategy to use
+     * @return Subdivisions interface
+     */
     public ISubdivisions getSubdivisions(Optimisation optimisation) {
         return switch (optimisation) {
             case MEMORY -> new SubdivisionsPartitioned(adapter, translationDriver);
@@ -54,6 +65,11 @@ public class IsoCodesFactory {
         };
     }
 
+    /**
+     * ISO 3166-3
+     *
+     * @return Interface for ISO 3166-3 countries
+     */
     public HistoricCountries getHistoricCountries() {
         return new HistoricCountries(adapter, translationDriver);
     }

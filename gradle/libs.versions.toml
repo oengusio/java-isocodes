@@ -1,5 +1,9 @@
 [versions]
 json = "3.3.0"
+maven-publish = "0.37.0"
+
+[plugins]
+maven-publish = { id = "com.vanniktech.maven.publish", version.ref = "maven-publish" }
 
 [libraries]
 json-databind = { module = "tools.jackson.core:jackson-databind", version.ref = "json" }

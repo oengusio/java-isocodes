@@ -22,6 +22,12 @@ TODO: linting library (pmd probably)
 
 TODO: upload this repo to maven central or something
 
+```kotlin
+dependencies {
+    implementation("net.oengus:java-isocodes:{VERSION}")
+}
+```
+
 ### Installing the database
 
 Since this is a rewrite of php-isocodes you can just use composer and install
