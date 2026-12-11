@@ -1,5 +1,6 @@
 package net.oengus.isocodes.database;
 
+import net.oengus.isocodes.database.adapter.IDatabaseAdapter;
 import net.oengus.isocodes.translation.driver.ITranslationDriver;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
@@ -13,36 +14,29 @@ import java.util.NoSuchElementException;
 
 public abstract class AbstractDatabase<T> implements Iterable<T> {
 
-    public static final String DATABASE_PATH = "databases";
-    public static final String MESSAGES_PATH = "messages";
-
     protected static final ObjectMapper MAPPER = new ObjectMapper();
 
-    protected final Path baseDirectory;
+    protected final IDatabaseAdapter adapter;
     protected final ITranslationDriver translationDriver;
 
     private List<JsonNode> clusterIndex;
 
-    protected AbstractDatabase(Path baseDirectory, ITranslationDriver translationDriver) {
-        Path databasesPath = baseDirectory.resolve(DATABASE_PATH);
+    protected AbstractDatabase(IDatabaseAdapter adapter, ITranslationDriver translationDriver) {
+        Path databaseFile = adapter.getDatabaseFile(getISONumber());
 
-        if (!Files.isDirectory(databasesPath)) {
-            throw new IllegalArgumentException("Database directory " + databasesPath + " does not exist");
+        if (!Files.isDirectory(databaseFile.getParent())) {
+            throw new IllegalArgumentException("Database directory " + databaseFile.getParent() + " does not exist");
         }
 
-        this.baseDirectory = baseDirectory;
+        this.adapter = adapter;
         this.translationDriver = translationDriver;
 
-        translationDriver.configureDirectory(getISONumber(), baseDirectory.resolve(MESSAGES_PATH));
+        translationDriver.configureDirectory(getISONumber(), adapter.getMessagesDirectory());
     }
 
     public abstract String getISONumber();
 
     protected abstract T arrayToEntry(JsonNode entry);
-
-    protected Path getDatabasesPath() {
-        return baseDirectory.resolve(DATABASE_PATH);
-    }
 
     protected List<JsonNode> getClusterIndex() {
         if (clusterIndex == null) {
@@ -53,7 +47,7 @@ public abstract class AbstractDatabase<T> implements Iterable<T> {
     }
 
     private List<JsonNode> loadClusterIndex() {
-        JsonNode root = readJson(getDatabasesPath().resolve("iso_" + getISONumber() + ".json"));
+        JsonNode root = readJson(adapter.getDatabaseFile(getISONumber()));
         JsonNode rows = root.get(getISONumber());
         List<JsonNode> index = new ArrayList<>(rows.size());
 

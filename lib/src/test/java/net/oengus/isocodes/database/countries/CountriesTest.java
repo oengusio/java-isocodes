@@ -1,5 +1,6 @@
 package net.oengus.isocodes.database.countries;
 
+import net.oengus.isocodes.database.adapter.impl.PhpIsocodesAdapter;
 import net.oengus.isocodes.translation.driver.impl.DummyTranslationDriver;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -17,7 +18,7 @@ class CountriesTest {
 
     @BeforeEach
     void setUp() {
-        countries = new Countries(BASE_DIRECTORY, new DummyTranslationDriver());
+        countries = new Countries(new PhpIsocodesAdapter(BASE_DIRECTORY), new DummyTranslationDriver());
     }
 
     @Test

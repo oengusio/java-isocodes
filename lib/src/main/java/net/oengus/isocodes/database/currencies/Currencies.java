@@ -1,17 +1,17 @@
 package net.oengus.isocodes.database.currencies;
 
+import net.oengus.isocodes.database.adapter.IDatabaseAdapter;
 import net.oengus.isocodes.database.AbstractNotPartitionedDatabase;
 import net.oengus.isocodes.translation.driver.ITranslationDriver;
 import tools.jackson.databind.JsonNode;
 
-import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
 
 public class Currencies extends AbstractNotPartitionedDatabase<Currency> {
 
-    public Currencies(Path baseDirectory, ITranslationDriver translationDriver) {
-        super(baseDirectory, translationDriver);
+    public Currencies(IDatabaseAdapter adapter, ITranslationDriver translationDriver) {
+        super(adapter, translationDriver);
     }
 
     @Override

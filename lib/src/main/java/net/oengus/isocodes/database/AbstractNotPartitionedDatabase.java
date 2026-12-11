@@ -1,17 +1,17 @@
 package net.oengus.isocodes.database;
 
+import net.oengus.isocodes.database.adapter.IDatabaseAdapter;
 import net.oengus.isocodes.translation.driver.ITranslationDriver;
 import tools.jackson.databind.JsonNode;
 
-import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 public abstract class AbstractNotPartitionedDatabase<T> extends AbstractDatabase<T> {
 
-    protected AbstractNotPartitionedDatabase(Path baseDirectory, ITranslationDriver translationDriver) {
-        super(baseDirectory, translationDriver);
+    protected AbstractNotPartitionedDatabase(IDatabaseAdapter adapter, ITranslationDriver translationDriver) {
+        super(adapter, translationDriver);
     }
 
     public sealed interface IndexStep {

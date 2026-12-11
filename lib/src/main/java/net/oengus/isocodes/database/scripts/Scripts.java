@@ -1,17 +1,17 @@
 package net.oengus.isocodes.database.scripts;
 
+import net.oengus.isocodes.database.adapter.IDatabaseAdapter;
 import net.oengus.isocodes.database.AbstractNotPartitionedDatabase;
 import net.oengus.isocodes.translation.driver.ITranslationDriver;
 import tools.jackson.databind.JsonNode;
 
-import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
 
 public class Scripts extends AbstractNotPartitionedDatabase<Script> {
 
-    public Scripts(Path baseDirectory, ITranslationDriver translationDriver) {
-        super(baseDirectory, translationDriver);
+    public Scripts(IDatabaseAdapter adapter, ITranslationDriver translationDriver) {
+        super(adapter, translationDriver);
     }
 
     @Override

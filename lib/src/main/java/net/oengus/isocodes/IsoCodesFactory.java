@@ -1,5 +1,7 @@
 package net.oengus.isocodes;
 
+import net.oengus.isocodes.database.adapter.IDatabaseAdapter;
+import net.oengus.isocodes.database.adapter.impl.PhpIsocodesAdapter;
 import net.oengus.isocodes.database.countries.Countries;
 import net.oengus.isocodes.database.currencies.Currencies;
 import net.oengus.isocodes.database.historiccountries.HistoricCountries;
@@ -17,20 +19,28 @@ import java.nio.file.Path;
 
 public class IsoCodesFactory {
 
-    private final Path baseDirectory;
+    private final IDatabaseAdapter adapter;
     private final ITranslationDriver translationDriver;
 
     public IsoCodesFactory(Path baseDirectory) {
-        this(baseDirectory, new DummyTranslationDriver());
+        this(new PhpIsocodesAdapter(baseDirectory), new DummyTranslationDriver());
     }
 
     public IsoCodesFactory(Path baseDirectory, ITranslationDriver translationDriver) {
-        this.baseDirectory = baseDirectory;
+        this(new PhpIsocodesAdapter(baseDirectory), translationDriver);
+    }
+
+    public IsoCodesFactory(IDatabaseAdapter adapter) {
+        this(adapter, new DummyTranslationDriver());
+    }
+
+    public IsoCodesFactory(IDatabaseAdapter adapter, ITranslationDriver translationDriver) {
+        this.adapter = adapter;
         this.translationDriver = translationDriver;
     }
 
     public Countries getCountries() {
-        return new Countries(baseDirectory, translationDriver);
+        return new Countries(adapter, translationDriver);
     }
 
     public ISubdivisions getSubdivisions() {
@@ -39,21 +49,21 @@ public class IsoCodesFactory {
 
     public ISubdivisions getSubdivisions(Optimisation optimisation) {
         return switch (optimisation) {
-            case MEMORY -> new SubdivisionsPartitioned(baseDirectory, translationDriver);
-            case IO -> new Subdivisions(baseDirectory, translationDriver);
+            case MEMORY -> new SubdivisionsPartitioned(adapter, translationDriver);
+            case IO -> new Subdivisions(adapter, translationDriver);
         };
     }
 
     public HistoricCountries getHistoricCountries() {
-        return new HistoricCountries(baseDirectory, translationDriver);
+        return new HistoricCountries(adapter, translationDriver);
     }
 
     public Scripts getScripts() {
-        return new Scripts(baseDirectory, translationDriver);
+        return new Scripts(adapter, translationDriver);
     }
 
     public Currencies getCurrencies() {
-        return new Currencies(baseDirectory, translationDriver);
+        return new Currencies(adapter, translationDriver);
     }
 
     public ILanguages getLanguages() {
@@ -62,8 +72,8 @@ public class IsoCodesFactory {
 
     public ILanguages getLanguages(Optimisation optimisation) {
         return switch (optimisation) {
-            case MEMORY -> new LanguagesPartitioned(baseDirectory, translationDriver);
-            case IO -> new Languages(baseDirectory, translationDriver);
+            case MEMORY -> new LanguagesPartitioned(adapter, translationDriver);
+            case IO -> new Languages(adapter, translationDriver);
         };
     }
 }

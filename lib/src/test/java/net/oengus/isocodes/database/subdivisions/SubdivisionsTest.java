@@ -1,5 +1,6 @@
 package net.oengus.isocodes.database.subdivisions;
 
+import net.oengus.isocodes.database.adapter.impl.PhpIsocodesAdapter;
 import net.oengus.isocodes.database.subdivisions.impl.Subdivisions;
 import net.oengus.isocodes.database.subdivisions.impl.SubdivisionsPartitioned;
 import net.oengus.isocodes.translation.driver.impl.DummyTranslationDriver;
@@ -21,8 +22,8 @@ class SubdivisionsTest {
         DummyTranslationDriver driver = new DummyTranslationDriver();
 
         return List.of(
-            new Subdivisions(BASE_DIRECTORY, driver),
-            new SubdivisionsPartitioned(BASE_DIRECTORY, driver)
+            new Subdivisions(new PhpIsocodesAdapter(BASE_DIRECTORY), driver),
+            new SubdivisionsPartitioned(new PhpIsocodesAdapter(BASE_DIRECTORY), driver)
         );
     }
 
@@ -74,21 +75,21 @@ class SubdivisionsTest {
 
     @Test
     void parentPresentOnlyInFullDatabase() {
-        Subdivisions full = new Subdivisions(BASE_DIRECTORY, new DummyTranslationDriver());
+        Subdivisions full = new Subdivisions(new PhpIsocodesAdapter(BASE_DIRECTORY), new DummyTranslationDriver());
 
         assertEquals("NL", full.getByCode("NL-AW").getParent());
     }
 
     @Test
     void parentAbsentInPartitionedDatabase() {
-        SubdivisionsPartitioned partitioned = new SubdivisionsPartitioned(BASE_DIRECTORY, new DummyTranslationDriver());
+        SubdivisionsPartitioned partitioned = new SubdivisionsPartitioned(new PhpIsocodesAdapter(BASE_DIRECTORY), new DummyTranslationDriver());
 
         assertNull(partitioned.getByCode("NL-AW").getParent());
     }
 
     @Test
     void iterationOverFullDatabase() {
-        Subdivisions subdivisions = new Subdivisions(BASE_DIRECTORY, new DummyTranslationDriver());
+        Subdivisions subdivisions = new Subdivisions(new PhpIsocodesAdapter(BASE_DIRECTORY), new DummyTranslationDriver());
 
         int count = 0;
 

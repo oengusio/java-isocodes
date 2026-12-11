@@ -3,17 +3,17 @@ package net.oengus.isocodes.database.subdivisions.impl;
 import net.oengus.isocodes.database.AbstractPartitionedDatabase;
 import net.oengus.isocodes.database.subdivisions.ISubdivisions;
 import net.oengus.isocodes.database.subdivisions.Subdivision;
+import net.oengus.isocodes.database.adapter.IDatabaseAdapter;
 import net.oengus.isocodes.translation.driver.ITranslationDriver;
 import tools.jackson.databind.JsonNode;
 
-import java.nio.file.Path;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
 public class SubdivisionsPartitioned extends AbstractPartitionedDatabase<Subdivision> implements ISubdivisions {
 
-    public SubdivisionsPartitioned(Path baseDirectory, ITranslationDriver translationDriver) {
-        super(baseDirectory, translationDriver);
+    public SubdivisionsPartitioned(IDatabaseAdapter adapter, ITranslationDriver translationDriver) {
+        super(adapter, translationDriver);
     }
 
     @Override

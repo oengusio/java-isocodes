@@ -3,17 +3,17 @@ package net.oengus.isocodes.database.languages.impl;
 import net.oengus.isocodes.database.AbstractNotPartitionedDatabase;
 import net.oengus.isocodes.database.languages.ILanguages;
 import net.oengus.isocodes.database.languages.Language;
+import net.oengus.isocodes.database.adapter.IDatabaseAdapter;
 import net.oengus.isocodes.translation.driver.ITranslationDriver;
 import tools.jackson.databind.JsonNode;
 
-import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
 
 public class Languages extends AbstractNotPartitionedDatabase<Language> implements ILanguages {
 
-    public Languages(Path baseDirectory, ITranslationDriver translationDriver) {
-        super(baseDirectory, translationDriver);
+    public Languages(IDatabaseAdapter adapter, ITranslationDriver translationDriver) {
+        super(adapter, translationDriver);
     }
 
     @Override
