@@ -1,3 +1,5 @@
+import com.vanniktech.maven.publish.DeploymentValidation
+
 plugins {
     `java-library`
     alias(libs.plugins.maven.publish)
@@ -20,9 +22,9 @@ testing {
 }
 
 java {
-//    toolchain {
-//        languageVersion = JavaLanguageVersion.of(25)
-//    }
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
 }
 
 tasks {
@@ -33,11 +35,15 @@ tasks {
 }
 
 mavenPublishing {
+    // GITHUB_REF_NAME = tag
+    // GITHUB_SHA = commit sha
+    val versionTag = findProperty("git_tag") as String? ?: "unknown-SNAPSHOT"
+
     publishToMavenCentral(automaticRelease = true)
 
     signAllPublications()
 
-    coordinates("net.oengus", "java-isocodes", "1.0-SNAPSHOT")
+    coordinates("net.oengus", "java-isocodes", versionTag)
 
     pom {
         name.set("java-isocodes")
