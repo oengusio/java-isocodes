@@ -5,11 +5,17 @@ Basically a rewrite of [php-isocodes](https://github.com/sokil/php-isocodes) in 
 
 TODO: linting library (pmd probably)
 
-<!-- or just have intellij generate it lmao -->
+<!-- TOC -->
+* [ISO Standards](#iso-standards)
+* [Installation](#installation)
+  * [Installing the database](#installing-the-database)
+* [Basic usage](#basic-usage)
+  * [Debian `iso-codes` mode](#debian-iso-codes-mode)
+  * [php-isocodes mode](#php-isocodes-mode)
+* [Translation drivers](#translation-drivers)
+<!-- TOC -->
 
-[[__TOC__]]
-
-## ISO Standards
+# ISO Standards
 
 * **ISO 3166-1**: Country codes (alpha-2, alpha-3, numeric)
 * **ISO 3166-2**: Principal subdivisions (e.g., provinces or states) of all countries coded in ISO 3166-1
@@ -18,7 +24,7 @@ TODO: linting library (pmd probably)
 * **ISO 4217**: Currencies
 * **ISO 639-3**: Languages
 
-## Installation
+# Installation
 
 TODO: upload this repo to maven central or something
 
@@ -28,7 +34,7 @@ dependencies {
 }
 ```
 
-### Installing the database
+## Installing the database
 
 Since this is a rewrite of php-isocodes you can just use composer and install
 
@@ -42,12 +48,36 @@ Via the default database adapter.
 
 Alternatively, the `DebianISOCodesAdapter` is available so you can just `apt install iso-codes`.
 
-## Basic usage
-
-TODO: docs
+# Basic usage
 
 See it in use at the Oengus backend: https://github.com/oengusio/oengusio/blob/master/src/main/java/app/oengus/adapter/rest/dto/validation/country/CountryCodeConstraintValidator.java
 
-## Translation drivers
+## Debian `iso-codes` mode
 
-Not currently supported (project is open source, just make a PR)
+```java
+import net.oengus.isocodes.IsoCodesFactory;
+import net.oengus.isocodes.database.adapter.impl.DebianISOCodesAdapter;
+import java.nio.file.Path;
+
+final var factory = new IsoCodesFactory(new DebianISOCodesAdapter());
+
+// Or if your package is installed in a different location from the default
+final var databaseBaseDir = Path.of("/var/some/path");
+final var factoryCustomDir = new IsoCodesFactory(new DebianISOCodesAdapter(databaseBaseDir));
+```
+
+## php-isocodes mode
+
+```java
+import net.oengus.isocodes.IsoCodesFactory;
+import net.oengus.isocodes.database.adapter.impl.PhpISOCodesAdapter;
+import java.nio.file.Path;
+
+final var databaseBaseDir = Path.of("/var/isocodes");
+
+final var factory = new IsoCodesFactory(new PhpISOCodesAdapter(databaseBaseDir));
+```
+
+# Translation drivers
+
+Not currently supported
