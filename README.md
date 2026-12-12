@@ -26,8 +26,6 @@ TODO: linting library (pmd probably)
 
 # Installation
 
-TODO: upload this repo to maven central or something
-
 ```kotlin
 dependencies {
     implementation("net.oengus:java-isocodes:{VERSION}")
