@@ -48,6 +48,10 @@ public class IsoCodesFactory {
         return new Countries(adapter, translationDriver);
     }
 
+    /**
+     * ISO  3166-2
+     * @return Subdivisions interface with memory optimization strategy
+     */
     public ISubdivisions getSubdivisions() {
         return getSubdivisions(Optimisation.MEMORY);
     }
@@ -74,18 +78,39 @@ public class IsoCodesFactory {
         return new HistoricCountries(adapter, translationDriver);
     }
 
+    /**
+     * ISO 15924
+     *
+     * @return Interface for ISO 15924 scripts
+     */
     public Scripts getScripts() {
         return new Scripts(adapter, translationDriver);
     }
 
+    /**
+     * ISO 4217
+     *
+     * @return Interface for ISO 4217 currencies
+     */
     public Currencies getCurrencies() {
         return new Currencies(adapter, translationDriver);
     }
 
+    /**
+     * ISO 639-3
+     *
+     * @return Interface for ISO 639-3 languages with memory optimization strategy
+     */
     public ILanguages getLanguages() {
         return getLanguages(Optimisation.MEMORY);
     }
 
+    /**
+     * ISO 639-3
+     *
+     * @param optimisation What optimization strategy to use
+     * @return Interface for ISO 639-3 languages
+     */
     public ILanguages getLanguages(Optimisation optimisation) {
         return switch (optimisation) {
             case MEMORY -> new LanguagesPartitioned(adapter, translationDriver);

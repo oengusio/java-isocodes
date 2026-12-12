@@ -34,6 +34,9 @@ public abstract class AbstractDatabase<T> implements Iterable<T> {
         translationDriver.configureDirectory(getISONumber(), adapter.getMessagesDirectory());
     }
 
+    /**
+     * @return ISO Standard Number
+     */
     public abstract String getISONumber();
 
     protected abstract T arrayToEntry(JsonNode entry);
@@ -99,6 +102,12 @@ public abstract class AbstractDatabase<T> implements Iterable<T> {
         return getClusterIndex().size();
     }
 
+    /**
+     * Builds array of entries.
+     * Creates many entry objects in loop, use iterator instead.
+     *
+     * @return List representation of this database
+     */
     public List<T> toList() {
         List<T> entries = new ArrayList<>(size());
 
