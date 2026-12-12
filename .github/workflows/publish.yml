@@ -28,5 +28,5 @@ jobs:
             # Fucking github
             export ORG_GRADLE_PROJECT_mavenCentralUsername=${ORG_GRADLE_PROJECT_MAVENCENTRALUSERNAME}
             export ORG_GRADLE_PROJECT_mavenCentralPassword=${ORG_GRADLE_PROJECT_MAVENCENTRALPASSWORD}
-            export ORG_GRADLE_PROJECT_signingInMemoryKey=${ORG_GRADLE_PROJECT_SIGNINGINMEMORYKEY}
+            export ORG_GRADLE_PROJECT_signingInMemoryKey="${ORG_GRADLE_PROJECT_SIGNINGINMEMORYKEY}"
             ./gradlew -Pgit_tag=${GITHUB_REF_NAME} --no-daemon publishToMavenCentral
